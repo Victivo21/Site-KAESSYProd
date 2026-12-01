@@ -1,0 +1,6 @@
+.env
+*.env
+*.txt
+
+# Pasta de media
+/media/
