@@ -168,7 +168,7 @@ KAESSY.releases = [
     "type": "Single",
     "artistId": "kaessy",
     "releaseDate": "2026-11-28",
-    "cover": "Vice City.png",
+    "cover": "Vice city.png",
     "audioPreview": "Vice City PREVIA DEF..mp3",
     "description": "Terceiro item de exemplo, em tons de concreto e azul.",
     "links": [
