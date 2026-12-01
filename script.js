@@ -142,7 +142,7 @@ KAESSY.releases = [
     "artistId": "kaessy",
     "releaseDate": "2026-09-06",
     "cover": "Opera.png",
-    "audioPreview": "Opera PREVIA DEF..MP3",
+    "audioPreview": "Opera PREVIA DEF..mp3",
     "description": "Outro lançamento fictício, com uma paleta própria que muda o site inteiro.",
     "links": [
       {
