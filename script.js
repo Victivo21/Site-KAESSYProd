@@ -67,7 +67,7 @@ KAESSY.artists = [
     "id": "trix",
     "name": "TRIX",
     "role": "Acervos & Arquivos",
-    "bio": "Escreva aqui a descrição em duas ou três frases.",
+    "bio": "Não apareço nas faixas, mas tô nos bastidores de quase tudo.",
     "photo": "Trix.webp"
   },
   {
