@@ -23,11 +23,6 @@ KAESSY.site = {
       "page": "discografia"
     },
     {
-      "label": "Parceiros",
-      "href": "#parceiros",
-      "page": "parceiros"
-    },
-    {
       "label": "Redes",
       "href": "#redes",
       "page": "redes"
@@ -53,14 +48,12 @@ KAESSY.site = {
 
 /* ===== data/artists.js ===== */
 // Um objeto por artista ou integrante. Fotos em media/team/ (photo: "arquivo.jpg").
-// Opcional: "partner": "id-do-parceiro" (id de um item de KAESSY.partners) liga o membro à página Parceiros.
-// Só os membros com esse campo ganham o botão "Ver página"; os outros ficam como estão.
 KAESSY.artists = [
   {
     "id": "kaessy",
     "name": "KAESSY",
     "role": "Compositor, Letrista e Cantor",
-    "bio": "Escreva aqui a descrição em duas ou três frases.",
+    "bio": "As vezes se expressar e uma nova forma de se esquecer do passado.",
     "photo": "Kaessy.webp"
   },
   {
@@ -68,8 +61,7 @@ KAESSY.artists = [
     "name": "LUA THE ROUGUE",
     "role": "Produtor e Beatmaker",
     "bio": "Escreva aqui a descrição em duas ou três frases.",
-    "photo": "LuaTheRouge.webp",
-    "partner": "parceiro-1"
+    "photo": "LuaTheRouge.webp"
   },
   {
     "id": "trix",
@@ -82,22 +74,21 @@ KAESSY.artists = [
     "id": "mista",
     "name": "Mista",
     "role": "Direção visual",
-    "bio": "Escreva aqui a descrição em duas ou três frases.",
+    "bio": "Em buscas de novos angulos, e novos visuais para uma vida nova.",
     "photo": "Mista.webp"
   },
   {
     "id": "dj-erif",
     "name": "DJ Erif",
     "role": "DJ",
-    "bio": "Escreva aqui a descrição em duas ou três frases.",
-    "photo": "DJ Erif.webp",
-    "partner": "parceiro-2"
+    "bio": "Apaixonado por música.",
+    "photo": "DJ Erif.webp"
   },
   {
     "id": "vin-victivo",
     "name": "VIN Victivo",
     "role": "Visual e T.I",
-    "bio": "Escreva aqui a descrição em duas ou três frases.",
+    "bio": "Não quero ser mais um no mundo, quero fazer algo que prove que eu estive aqui .",
     "photo": "VINVictivo.webp"
   }
 
@@ -116,7 +107,7 @@ KAESSY.releases = [
     "releaseDate": "2026-01-05",
     "cover": "Dualidade.png",
     "audioPreview": "Dualidade PREVIA DEF..mp3",
-    "description": "Descrição demonstrativa do lançamento, com o clima, a história e os créditos.",
+    "description": "Nossa dualidade sempre mostra nosso pior lado.",
     "links": [
       {
         "label": "Spotify",
@@ -143,7 +134,7 @@ KAESSY.releases = [
     "releaseDate": "2026-09-06",
     "cover": "Opera.png",
     "audioPreview": "Opera PREVIA DEF..mp3",
-    "description": "Outro lançamento fictício, com uma paleta própria que muda o site inteiro.",
+    "description": "A vida e uma opera, e eu sou o maestro.",
     "links": [
       {
         "label": "Spotify",
@@ -170,7 +161,7 @@ KAESSY.releases = [
     "releaseDate": "2026-11-28",
     "cover": "Vice city.png",
     "audioPreview": "Vice City PREVIA DEF..mp3",
-    "description": "Terceiro item de exemplo, em tons de concreto e azul.",
+    "description": "A vida e um jogo, e eu estou em busca das cinco estrelas.",
     "links": [
       {
         "label": "Spotify",
@@ -182,10 +173,118 @@ KAESSY.releases = [
       }
     ],
     "palette": {
-      "bg": "#10131c",
+      "bg": "#501304",
       "fg": "#e4e8f2",
       "accent": "#c00fa2",
-      "tex": "#e06b0b"
+      "tex": "#e00ba0"
+    }
+  },
+  {
+    "id": "sagaz",
+    "demo": true,
+    "title": "Sagaz",
+    "type": "Single",
+    "artistId": "Lua The Rouge",
+    "releaseDate": "2026-08-31",
+    "cover": "Sagaz.webp",
+    "audioPreview": "Sagaz PREVIA DEF.mp3",
+    "description": "A vida so melhora quando você se torna sagaz.",
+    "links": [
+      {
+        "label": "Spotify",
+        "url": null
+      },
+      {
+        "label": "Youtube",
+        "url": "https://youtu.be/1dgTDw4kQ7Q?si=tbf-m5w9JhaVcvIc"
+      }
+    ],
+    "palette": {
+      "bg": "#ac0a0acc",
+      "fg": "#e4e8f2",
+      "accent": "#f80606",
+      "tex": "#f7096c"
+    }
+  },
+  {
+    "id": "batuke",
+    "demo": true,
+    "title": "BATUKE!!",
+    "type": "Single",
+    "artistId": "Lua The Rouge",
+    "releaseDate": "2026-09-28",
+    "cover": "Batuke.webp",
+    "audioPreview": "Batuke Previa Def.mp3",
+    "description": "Nada como melhorar o dia ouvindo algumas batidas.",
+    "links": [
+      {
+        "label": "Spotify",
+        "url": null
+      },
+      {
+        "label": "Youtube",
+        "url": "https://youtu.be/_7c0TdfdVOA?si=VdeaVQwDSfmCXifh"
+      }
+    ],
+    "palette": {
+      "bg": "#10131c",
+      "fg": "#e4e8f2",
+      "accent": "#000000",
+      "tex": "#ffffff"
+    }
+  }, 
+  {
+    "id": "liberte",
+    "demo": true,
+    "title": "Liberté",
+    "type": "Single",
+    "artistId": "Lua The Rouge",
+    "releaseDate": "2026-11-28",
+    "cover": "Liberte.webp",
+    "audioPreview": "Liberte Previa Def.mp3",
+    "description": "Se libertar e saber que eu posso ser o que eu quiser.",
+    "links": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/intl-pt/track/1PJp7qXzUqVmxr991AlgTH?si=24d23988df0e4763"
+      },
+      {
+        "label": "Youtube",
+        "url": "https://youtu.be/yk3Fuc-ZiGg?si=sz68I2wXwHvUanp6"
+      }
+    ],
+    "palette": {
+      "bg": "#7e053e",
+      "fg": "#e4e8f2",
+      "accent": "#c00fa2",
+      "tex": "#f5088a"
+    }
+  },
+  {
+    "id": "if-u-love-me",
+    "demo": true,
+    "title": "If U Love Me ",
+    "type": "Single",
+    "artistId": "Lua The Rouge",
+    "releaseDate": "2026-12-05",
+    "cover": "If U Love Me.webp",
+    "audioPreview": "If U Love Me Previa Def.mp3",
+    "description": "Se voê me ama, porque me deixou?.",
+    "links": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/1I4lCsiAWedHqRJzddqw14?si=c-EqeLtrSr--iViL0jerBQ&utm_source=whatsapp&sci=spotify%3Acard-config%3A7cZys9cWbLWzvnYz9Ib4oU"
+      },
+      {
+        "label": "Youtube",
+        "url": null
+      }
+    ],
+    "palette": {
+      "bg": "#a5050da9",
+      "fg": "#e4e8f2",
+      "accent": "#fd0101",
+      "tex": "#a30303be"
     }
   }
 ];
@@ -195,33 +294,51 @@ KAESSY.releases = [
 // Quando releaseDate passa, o item passa a aparecer como Disponível.
 KAESSY.upcoming = [
   {
-    "id": "demo-04",
+    "id": "vice-city",
     "demo": true,
-    "title": "Sem Lançameto Futuro",
-    "artistId": "kaessy",
-    "status": "em-desenvolvimento",
-    "releaseDate": null,
-    "cover": null,
-    "previewAudio": null,
-    "description": "Sem Lançameto Futuro",
-    "links": [],
+    "title": "Lançado",
+    "artistId": "KAESSY e Lua The Rouge",
+    "status": "Lançado",
+    "releaseDate": "2026-11-28",
+    "cover": "Vice city.png",
+    "previewAudio": "Vice City PREVIA DEF..mp3",
+    "description": "A música que sempre toca na sua rádio.",
+    "links": [
+      {
+        "label": "Spotify",
+        "url": null
+      },
+      {
+        "label": "Youtube",
+        "url": "https://youtu.be/108QXh6kaOQ?si=C1bhcgzllp1Jyrsa"
+      }
+    ],
     "palette": {
-      "bg": "#1c1608",
+      "bg": "#501304",
       "fg": "#f2ead6",
-      "accent": "#000000"
+      "accent": "#c00fa2"
     }
   },
   {
-    "id": "demo-05",
+    "id": "if-u-love-me",
     "demo": true,
-    "title": "Sem Lançameto Futuro",
-    "artistId": "kaessy",
-    "status": "em-desenvolvimento",
-    "releaseDate": null,
-    "cover": null,
-    "previewAudio": null,
-    "description": "Sem Lançameto Futuro",
-    "links": [],
+    "title": "Lançado",
+    "artistId": "Lua The Rouge",
+    "status": "Lançado",
+    "releaseDate": "2026-12-05",
+    "cover": "If U Love Me.webp",
+    "previewAudio": "If U Love Me Previa Def.mp3",
+    "description": "Se voê me ama, porque me deixou?.",
+    "links": [
+      {
+        "label": "Spotify",
+        "url": "https://open.spotify.com/track/1I4lCsiAWedHqRJzddqw14?si=c-EqeLtrSr--iViL0jerBQ&utm_source=whatsapp&sci=spotify%3Acard-config%3A7cZys9cWbLWzvnYz9Ib4oU"
+      },
+      {
+        "label": "Youtube",
+        "url": null
+      }
+    ],
     "palette": {
       "bg": "#1b0f1c",
       "fg": "#f0e0f2",
@@ -279,43 +396,6 @@ KAESSY.socials = [
     "name": "Youtube Gravadora",
     "url": "https://youtube.com/@kaessyrecords?si=75SgPZw1cux0V53v",
     "icon": "M21.600 7.200a2.500 2.500 0 00-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 002.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 001.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 001.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"
-  }
-];
-
-/* ===== data/partners.js ===== */
-// Artistas parceiros. photo e cover: arquivos em media/partners/. Links sem url não aparecem.
-// preview (opcional): { "title": "Nome da música", "audio": "arquivo.mp3" } — arquivo em media/audio/.
-// links[].type: spotify | youtube | instagram | tiktok (usa o ícone de socials) ou qualquer texto com label.
-KAESSY.partners = [
-  {
-    "id": "parceiro-1",
-    "name": "Lua The Rouge",
-    "role": "Beatmaker",
-    "photo": "LuaTheRouge.webp",
-    "bio": "Escreva aqui uma descrição curta do artista parceiro.",
-    "preview": { "title": "Nome da música", "audio": null },
-    "releases": [
-      { "title": "Título do lançamento", "type": "Single", "year": 2026, "cover": null, "url": null }
-    ],
-    "links": [
-      { "type": "instagram", "url": "https://www.instagram.com/luatherougue?gwpx=MTJ3Y2psZGlnNTdqYw==" },
-      { "type": "spotify", "url": null },
-      { "type": "youtube", "url": null }
-    ]
-  },
-  {
-    "id": "parceiro-2",
-    "name": "DJ Erif",
-    "role": "DJ",
-    "photo": "DJ Erif.webp",
-    "bio": "Escreva aqui uma descrição curta do artista parceiro.",
-    "preview": { "title": "Nome da música", "audio": null },
-    "releases": [
-         { "title": "Título do lançamento", "type": "Single", "year": 2026, "cover": null, "url": null }
-    ],
-    "links": [
-      { "type": "instagram", "url": null }
-    ]
   }
 ];
 
@@ -387,9 +467,7 @@ KAESSY.news = [];
     const pic = a.bio
       ? `<button class="flip" aria-pressed="false" aria-label="Ver descrição de ${a.name}"><span class="flip__in"><span class="flip__front">${face}</span><span class="flip__back"><span>${a.bio}</span></span></span></button>`
       : `<div class="flip-static">${face}</div>`;
-    const go = a.partner && (K.partners || []).some(p => p.id === a.partner)
-      ? `<a class="btn btn--s member__go" href="#${a.partner}" aria-label="Ver página de ${a.name} em Parceiros">Ver página →</a>` : "";
-    return `<div class="member">${pic}<h3>${a.name}</h3><p>${a.role}</p>${go}</div>`;
+    return `<div class="member">${pic}<h3>${a.name}</h3><p>${a.role}</p></div>`;
   }).join("");
   $("#team").addEventListener("click", e => {
     const b = e.target.closest(".flip");
@@ -403,67 +481,6 @@ KAESSY.news = [];
   $("#news").innerHTML = [...K.news].sort((a, b) => new Date(b.date) - new Date(a.date))
     .map(n => `<li><time datetime="${n.date}">${K.fmtDate(n.date, { day: "2-digit", month: "2-digit" })}</time><span>${n.text}</span></li>`).join("");
   if (!K.news.length) { $("#news").hidden = true; $("#news").previousElementSibling.hidden = true; }   // sem novidades: esconde título e lista
-})();
-
-/* ===== pages/partners.js ===== */
-// Artistas Parceiros (página #parceiros): foto, discografia e links de redes.
-(() => {
-  const K = window.KAESSY, box = K.$("#partners");
-  if (!box) return;
-  if (!(K.partners || []).length) { box.innerHTML = `<p class="hint">Artistas parceiros em breve.</p>`; return; }
-  const soc = id => K.socials.find(x => x.id === id) || {};
-  const svg = p => p ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>` : "";
-  box.innerHTML = K.partners.map(p => {
-    const face = p.photo
-      ? `<img class="ph" src="media/partners/${p.photo}" alt="${p.name}" loading="lazy">`
-      : `<div class="ph" aria-hidden="true"></div>`;
-    const rels = (p.releases || []).map(r => {
-      const thumb = r.cover
-        ? `<img src="media/partners/${r.cover}" alt="Capa de ${r.title}" loading="lazy">`
-        : `<span class="pt__ph" aria-hidden="true"></span>`;
-      const act = r.url ? `<a class="btn btn--s" href="${r.url}" target="_blank" rel="noopener" aria-label="Ouvir ${r.title} (abre em nova aba)">Ouvir</a>` : "";
-      return `<li>${thumb}<span><strong>${r.title}</strong><small>${[r.type, r.year].filter(Boolean).join(", ")}</small></span>${act}</li>`;
-    }).join("");
-    const links = (p.links || []).filter(l => l.url).map(l => {
-      const x = soc(l.type);
-      return `<a class="btn btn--s" href="${l.url}" target="_blank" rel="noopener">${svg(x.icon)}${l.label || x.name || l.type}</a>`;
-    }).join("");
-    return `<article class="partner" id="${p.id}">
-      <div class="partner__head">${face}<div><h3>${p.name}</h3><p>${p.role || ""}</p></div></div>
-      ${p.bio ? `<p class="partner__bio">${p.bio}</p>` : ""}
-      ${p.preview ? (p.preview.audio
-        ? `<div class="partner__prev"><span><span class="tag">Prévia</span> <strong>${p.preview.title || "Música"}</strong></span>
-            <div class="player" data-src="media/audio/${p.preview.audio}"><button type="button" aria-label="Reproduzir prévia de ${p.preview.title || p.name}">▶</button><div class="track"><i></i></div><span class="tm">0:00</span></div></div>`
-        : `<p class="hint">Prévia de áudio ainda não configurada para ${p.name}.</p>`) : ""}
-      <details class="partner__disc" open><summary>Discografia (${(p.releases || []).length})</summary>
-        ${rels ? `<ul>${rels}</ul>` : `<p class="hint">Discografia em breve.</p>`}</details>
-      ${links ? `<div class="partner__links">${links}</div>` : `<p class="hint">Redes em breve.</p>`}</article>`;
-  }).join("");
-
-  // Prévias de áudio: nunca tocam sozinhas, e só uma toca por vez.
-  let cur = null;
-  box.querySelectorAll(".player").forEach(pl => {
-    const btn = pl.querySelector("button"), bar = pl.querySelector("i"), tm = pl.querySelector(".tm");
-    const a = new Audio(); a.preload = "none"; a.src = pl.dataset.src;
-    const reset = () => { btn.textContent = "▶"; };
-    btn.onclick = () => {
-      if (!a.paused) { a.pause(); return; }
-      if (cur && cur !== a) cur.pause();
-      cur = a; a.play().catch(() => { tm.textContent = "Indisponível"; });
-    };
-    a.onplay = () => { btn.textContent = "❚❚"; };
-    a.onpause = reset;
-    a.onended = () => { reset(); bar.style.width = "0"; };
-    a.onerror = () => { tm.textContent = "Indisponível"; };
-    a.ontimeupdate = () => {
-      bar.style.width = (a.currentTime / (a.duration || 1) * 100) + "%";
-      const t = Math.floor(a.currentTime); tm.textContent = Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
-    };
-  });
-  // Ao sair da página Parceiros, pausa a prévia.
-  addEventListener("hashchange", () => setTimeout(() => {
-    if (cur && !box.closest(".page").classList.contains("on")) cur.pause();
-  }));
 })();
 
 /* ===== pages/discografia.js ===== */
@@ -566,14 +583,14 @@ KAESSY.news = [];
 })();
 
 /* ===== router ===== */
-// Navegação por hash: #home, #discografia, #parceiros, #redes, #lancamentos, #contato, ou #id-do-lancamento (abre a discografia nele) ou #id-do-parceiro (abre Parceiros naquele cartão).
+// Navegação por hash: #home, #discografia, #redes, #lancamentos, #contato, ou #id-do-lancamento (abre a discografia nele).
 (() => {
-  const K = window.KAESSY, pages = ["home", "discografia", "parceiros", "redes", "lancamentos", "contato"];
-  const titles = { home: "Home", discografia: "Discografia", parceiros: "Artistas Parceiros", redes: "Redes", lancamentos: "Futuros lançamentos", contato: "Contato" };
+  const K = window.KAESSY, pages = ["home", "discografia", "redes", "lancamentos", "contato"];
+  const titles = { home: "Home", discografia: "Discografia", redes: "Redes", lancamentos: "Futuros lançamentos", contato: "Contato" };
   let current = null;
   function route() {
-    const h = location.hash.slice(1), rel = K.releases.some(r => r.id === h), par = (K.partners || []).some(p => p.id === h);
-    const id = rel ? "discografia" : par ? "parceiros" : pages.includes(h) ? h : "home";
+    const h = location.hash.slice(1), rel = K.releases.some(r => r.id === h);
+    const id = rel ? "discografia" : pages.includes(h) ? h : "home";
     document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
     document.querySelectorAll(".menu a").forEach(a => {
       const on = a.dataset.p === id; a.classList.toggle("on", on);
@@ -583,7 +600,6 @@ KAESSY.news = [];
     document.title = titles[id] + " | " + K.site.name;
     K.$(".menu").classList.remove("open"); K.$(".burger").setAttribute("aria-expanded", "false");
     if (id !== current) scrollTo(0, 0); current = id;
-    if (par) { const card = document.getElementById(h); if (card) card.scrollIntoView(); }
   }
   addEventListener("hashchange", route); route();
 })();

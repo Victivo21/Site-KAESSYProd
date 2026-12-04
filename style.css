@@ -164,38 +164,10 @@ html.welcome-on, html.welcome-on body { overflow: hidden; }
 .welcome__bar i { display: block; height: 100%; background: var(--ac); transform-origin: left; animation: wfill var(--dur, 3s) linear forwards; }
 @keyframes wfill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* ===== artistas parceiros ===== */
-.partners { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--gap); align-items: start; }
-.partner { border: 2px solid; padding: 1rem; display: grid; gap: 1rem; background: var(--tex); }
-.partner__head { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; align-items: center; }
-.partner__head .ph { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid; background: repeating-linear-gradient(45deg, var(--bg) 0 8px, transparent 8px 16px); }
-.partner__head h3 { font-size: 2.2rem; }
-.partner__head p { font-weight: 700; opacity: .85; }
-.partner__bio { font-size: .95rem; }
-.partner__disc { border-top: 2px solid; padding-top: .8rem; }
-.partner__disc summary { font: 900 1.4rem/1 var(--fd); text-transform: uppercase; cursor: pointer; padding: .3rem 0; }
-.partner__disc ul { list-style: none; padding: 0; display: grid; gap: .6rem; margin-top: .6rem; }
-.partner__disc li { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: .8rem; align-items: center; }
-.partner__disc li img, .pt__ph { width: 3.5rem; aspect-ratio: 1; object-fit: cover; border: 1px solid; display: block; background: repeating-linear-gradient(135deg, var(--bg) 0 6px, transparent 6px 12px); }
-.partner__disc li strong { display: block; line-height: 1.15; }
-.partner__disc li small { opacity: .75; }
-.partner__links { display: flex; flex-wrap: wrap; gap: .5rem; }
-.btn--s { padding: .45rem .8rem; font-size: .9rem; display: inline-flex; align-items: center; gap: .45rem; }
-.btn--s svg { width: 1.1em; height: 1.1em; fill: currentColor; flex: none; }
+
 
 
 /* ===== título da Home: KAESSY ENT. ===== */
 .brand-title { font-size: clamp(4rem, 2rem + 10vw, 11rem); line-height: .8; margin: var(--gap) 0 0 -.05em; max-width: calc(100% - min(34vw, 19rem) - var(--gap)); }
 .brand-title span { -webkit-text-stroke: 2px var(--fg); color: transparent; }
 @media (max-width: 780px) { .brand-title { max-width: none; font-size: clamp(4rem, 2rem + 18vw, 9rem); } }
-
-
-/* ===== equipe: ligação com Parceiros ===== */
-.member__go { margin-top: .8rem; }
-.partner { scroll-margin-top: 6rem; }
-
-
-/* ===== parceiros: prévia de áudio ===== */
-.partner__prev { display: grid; gap: .5rem; }
-.partner__prev .player { margin-block: 0; background: var(--bg); }
-.partner__prev .tm { min-width: 3.2rem; text-align: right; font-weight: 700; font-size: .9rem; }
