@@ -328,7 +328,7 @@ KAESSY.upcoming = [
     "releaseDate": "2026-12-05",
     "cover": "If U Love Me.webp",
     "previewAudio": "If U Love Me Previa Def.mp3",
-    "description": "Se voê me ama, porque me deixou?.",
+    "description": "Se você me ama, porque me deixou?.",
     "links": [
       {
         "label": "Spotify",
