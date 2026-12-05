@@ -60,7 +60,7 @@ KAESSY.artists = [
     "id": "lua-the-rougue",
     "name": "LUA THE ROUGUE",
     "role": "Produtor e Beatmaker",
-    "bio": "Escreva aqui a descrição em duas ou três frases.",
+    "bio": "Misturando frequências criar novos sentimentos.",
     "photo": "LuaTheRouge.webp"
   },
   {
