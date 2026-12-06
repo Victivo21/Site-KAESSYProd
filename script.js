@@ -277,7 +277,7 @@ KAESSY.releases = [
       },
       {
         "label": "Youtube",
-        "url": null
+        "url": "https://youtu.be/Kjtq0tDiR_g?is=9n2Hp6ncLUEdNl4q"
       }
     ],
     "palette": {
