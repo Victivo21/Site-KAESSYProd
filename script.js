@@ -119,10 +119,10 @@ KAESSY.releases = [
       },
     ],
     "palette": {
-      "bg": "#2d0349",
-      "fg": "#f0e6d8",
-      "accent": "#b906f0",
-      "tex": "#400964"
+      "bg": "#0f0c17",
+      "fg": "#705573",
+      "accent": "#6c25a5",
+      "tex": "#37193c"
     }
   },
   {
@@ -146,10 +146,10 @@ KAESSY.releases = [
       }
     ],
     "palette": {
-      "bg": "#060a08",
-      "fg": "#e6efe0",
-      "accent": "#0e0909",
-      "tex": "#e7ece9"
+      "bg": "#090909",
+      "fg": "#a5a5a5",
+      "accent": "#666666",
+      "tex": "#343434"
     }
   },
   {
@@ -173,10 +173,10 @@ KAESSY.releases = [
       }
     ],
     "palette": {
-      "bg": "#501304",
-      "fg": "#e4e8f2",
-      "accent": "#c00fa2",
-      "tex": "#e00ba0"
+      "bg": "#231433",
+      "fg": "#b8a5b9",
+      "accent": "#d43098",
+      "tex": "#552881"
     }
   },
   {
@@ -200,10 +200,10 @@ KAESSY.releases = [
       }
     ],
     "palette": {
-      "bg": "#ac0a0acc",
-      "fg": "#e4e8f2",
-      "accent": "#f80606",
-      "tex": "#f7096c"
+      "bg": "#9c2024",
+      "fg": "#edb0c2",
+      "accent": "#491016",
+      "tex": "#ba5c64"
     }
   },
   {
@@ -227,10 +227,10 @@ KAESSY.releases = [
       }
     ],
     "palette": {
-      "bg": "#10131c",
-      "fg": "#e4e8f2",
-      "accent": "#000000",
-      "tex": "#ffffff"
+      "bg": "#070607",
+      "fg": "#bdbdbc",
+      "accent": "#3b3a3a",
+      "tex": "#fbfbfb"
     }
   }, 
   {
@@ -254,10 +254,10 @@ KAESSY.releases = [
       }
     ],
     "palette": {
-      "bg": "#7e053e",
-      "fg": "#e4e8f2",
-      "accent": "#c00fa2",
-      "tex": "#f5088a"
+      "bg": "#650755",
+      "fg": "#fec3f7",
+      "accent": "#fc6fab",
+      "tex": "#f71dde"
     }
   },
   {
@@ -281,10 +281,10 @@ KAESSY.releases = [
       }
     ],
     "palette": {
-      "bg": "#a5050da9",
-      "fg": "#e4e8f2",
-      "accent": "#fd0101",
-      "tex": "#a30303be"
+      "bg": "#240203",
+      "fg": "#c63131",
+      "accent": "#740811",
+      "tex": "#3c0307"
     }
   }
 ];
