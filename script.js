@@ -487,31 +487,69 @@ KAESSY.news = [];
 (() => {
   const K = window.KAESSY, $ = K.$, list = $("#list");
   if (!list) return;
-  let audio = null;
+  let audio = null, idx = 0, wantPlay = false, shuffle = false, repeat = false;
+  const P = $("#sp"), N = K.releases.length;
+  const fmt = s => { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
   list.innerHTML = K.releases.map((r, i) => `<button class="item" data-id="${r.id}" aria-pressed="false">${K.cover(r, false, i)}
     <span><strong>${r.title}</strong><br><small>${r.type}, ${K.fmtDate(r.releaseDate)}</small></span></button>`).join("");
+  const play = '<svg class="sp__pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  $("#spQueue").innerHTML = K.releases.map((r, i) => `<li><button class="sp__row" data-id="${r.id}"><span class="sp__n"><b>${i + 1}</b>${play}<span class="sp__eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    <img src="media/covers/${r.cover}" alt=""><span class="sp__t"><strong>${r.title}</strong><small>${K.artistName(r.artistId)}</small></span><time>${K.fmtDate(r.releaseDate)}</time></button></li>`).join("");
+
+  const setPlay = on => { P.classList.toggle("playing", on); P.querySelector("#spState").textContent = on ? "Tocando agora" : "Selecionado"; };
+  // Ficha técnica: preencha "credits" no lançamento, ex.: "credits": [["Composição", "Fulano"], ["Produção", "Beltrano"]]
+  const sheet = r => [["Artista", K.artistName(r.artistId)], ["Tipo", r.type], ["Lançamento", K.fmtDate(r.releaseDate)],
+    ...(r.credits || [["Composição", "A definir"], ["Produção", "A definir"], ["Mixagem", "A definir"], ["Masterização", "A definir"], ["Arte da capa", "A definir"]])];
+  const flipCard = c => c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true");
+  $("#detail").addEventListener("click", e => { if (e.target.closest("a")) return; const c = e.target.closest(".fcard"); if (c) flipCard(c); });
+  $("#detail").addEventListener("keydown", e => { const c = e.target.closest(".fcard"); if (c && e.target === c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); flipCard(c); } });
+  function go(i, autoplay = true) {
+    const r = K.releases[(i + N) % N]; wantPlay = autoplay;
+    if (location.hash.slice(1) === r.id) pick(r.id); else location.hash = r.id;
+  }
+  const nextIdx = () => shuffle && N > 1 ? (idx + 1 + Math.floor(Math.random() * (N - 1))) % N : idx + 1;
 
   function pick(id) {
-    const i = Math.max(0, K.releases.findIndex(r => r.id === id)), r = K.releases[i];
+    const i = Math.max(0, K.releases.findIndex(r => r.id === id)), r = K.releases[i]; idx = i;
     K.applyTheme(r.palette);
     list.querySelectorAll(".item").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === r.id));
-    if (audio) audio.pause();
+    if (audio) { audio.onplay = audio.onpause = audio.onended = audio.ontimeupdate = audio.onloadedmetadata = null; audio.pause(); }
+    setPlay(false); P.remove();
     const links = r.links.filter(l => l.url);
-    $("#detail").innerHTML = `<div style="max-width:30rem">${K.cover(r, true, i)}</div>
-      <h2 style="margin:1.2rem 0 .5rem">${r.title}</h2><span class="tag">${r.type}</span>
-      <dl><dt>Artista</dt><dd>${K.artistName(r.artistId)}</dd><dt>Lançamento</dt><dd>${K.fmtDate(r.releaseDate)}</dd></dl>
-      <p style="max-width:60ch">${r.description}</p>
-      ${r.audioPreview ? `<div class="player"><button id="pl" aria-label="Reproduzir prévia">▶</button><div class="track"><i id="pg"></i></div><span id="tm">0:00</span></div>` : `<p class="hint" style="margin-block:1rem">Prévia de áudio ainda não configurada para este lançamento.</p>`}
-      <div class="links">${links.length ? links.map(l => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("") : `<p class="hint">Links de streaming a configurar.</p>`}</div>`;
+    $("#detail").innerHTML = `<div class="detail__top"><div class="fcard" role="button" tabindex="0" aria-pressed="false" aria-label="Ver ficha técnica de ${r.title}"><div class="fcard__in">
+        <div class="fcard__face fcard__front"><div style="max-width:30rem">${K.cover(r, true, i)}</div>
+          <h2 style="margin:1.2rem 0 .5rem">${r.title}</h2><span class="tag">${r.type}</span>
+          <dl><dt>Artista</dt><dd>${K.artistName(r.artistId)}</dd><dt>Lançamento</dt><dd>${K.fmtDate(r.releaseDate)}</dd></dl>
+          <p style="max-width:60ch">${r.description}</p><span class="fcard__hint">Ficha técnica ↻</span></div>
+        <div class="fcard__face fcard__back"><h3>Ficha técnica</h3><p class="fcard__t">${r.title}</p>
+          <dl>${sheet(r).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl><div class="fcard__links">${links.length ? links.map(l => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("") : `<p class="hint">Links de streaming a configurar.</p>`}</div><span class="fcard__hint">Voltar ↻</span></div>
+      </div></div><div class="detail__vinyl" id="vinylSlot"></div></div>`;
+    $("#vinylSlot").appendChild(P);
+    $("#spCover").src = "media/covers/" + r.cover; $("#spTitle").textContent = r.title; $("#spArtist").textContent = K.artistName(r.artistId);
+    P.querySelectorAll(".sp__row").forEach(b => b.classList.toggle("on", b.dataset.id === r.id));
+    const seek = $("#spSeek"); seek.value = 0; seek.style.setProperty("--p", "0%"); $("#spCur").textContent = "0:00"; $("#spDur").textContent = "--:--";
+    P.classList.toggle("noaudio", !r.audioPreview);
     if (r.audioPreview) {
-      audio = new Audio("media/audio/" + r.audioPreview); audio.preload = "none";   // nunca toca sozinho
-      const btn = $("#pl");
-      btn.onclick = () => audio.paused ? audio.play() : audio.pause();
-      audio.onplay = () => btn.textContent = "❚❚"; audio.onpause = () => btn.textContent = "▶";
-      audio.ontimeupdate = () => { $("#pg").style.width = (audio.currentTime / (audio.duration || 1) * 100) + "%";
-        const s = Math.floor(audio.currentTime); $("#tm").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-    }
+      audio = new Audio("media/audio/" + r.audioPreview); audio.preload = "none"; audio.loop = repeat;   // só toca por ação da pessoa
+      audio.onplay = () => setPlay(true); audio.onpause = () => setPlay(false);
+      audio.onloadedmetadata = () => { $("#spDur").textContent = fmt(audio.duration); };
+      audio.ontimeupdate = () => { const p = audio.currentTime / (audio.duration || 1) * 100; seek.value = p * 10; seek.style.setProperty("--p", p + "%"); $("#spCur").textContent = fmt(audio.currentTime); };
+      audio.onended = () => { if (shuffle || idx < N - 1) go(nextIdx()); else setPlay(false); };
+      if (wantPlay) audio.play().catch(() => {});
+    } else audio = null;
+    wantPlay = false;
   }
+
+  $("#spPlay").onclick = () => { if (audio) audio.paused ? audio.play() : audio.pause(); };
+  $("#spPrev").onclick = () => { if (audio && audio.currentTime > 3) audio.currentTime = 0; else go(idx - 1); };
+  $("#spNext").onclick = () => go(nextIdx());
+  $("#spShuf").onclick = e => { shuffle = !shuffle; e.currentTarget.classList.toggle("on", shuffle); e.currentTarget.setAttribute("aria-pressed", shuffle); };
+  $("#spRep").onclick = e => { repeat = !repeat; if (audio) audio.loop = repeat; e.currentTarget.classList.toggle("on", repeat); e.currentTarget.setAttribute("aria-pressed", repeat); };
+  $("#spSeek").oninput = e => { if (audio && audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration; e.target.style.setProperty("--p", e.target.value / 10 + "%"); };
+  $("#spQueue").addEventListener("click", e => {
+    const b = e.target.closest(".sp__row"); if (!b) return;
+    if (b.dataset.id === K.releases[idx].id) { if (audio) audio.paused ? audio.play() : audio.pause(); } else go(K.releases.findIndex(r => r.id === b.dataset.id));
+  });
   list.addEventListener("click", e => { const b = e.target.closest(".item"); if (b) location.hash = b.dataset.id; });
   K.pickRelease = pick;
 })();

@@ -38,7 +38,24 @@ setTimeout(off,5000)})();
  <h2>Novidades</h2><ul class="news" id="news"></ul>
 </section>
 <section class="page" id="discografia"><h2>Discografia</h2>
- <div class="disc"><div class="list" id="list"></div><article class="detail" id="detail" aria-live="polite"></article></div></section>
+ <div class="disc"><div class="list" id="list"></div><article class="detail" id="detail" aria-live="polite"></article>
+  <div class="sp" id="sp">
+   <div class="sp__now">
+    <img class="sp__cover" id="spCover" alt="">
+    <div class="sp__meta"><small id="spState">Selecionado</small><strong id="spTitle"></strong><span id="spArtist"></span></div>
+    <div class="sp__bar"><time id="spCur">0:00</time><input type="range" id="spSeek" min="0" max="1000" value="0" aria-label="Progresso da prévia"><time id="spDur">--:--</time></div>
+    <div class="sp__ctrl">
+     <button class="sp__b" id="spShuf" aria-label="Aleatório" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 9.2L4 2.6 2.6 4l6.6 6.6 1.4-1.4zM14.5 4l2.5 2.5L2.6 20.9 4 22.3 18.4 7.9 21 10.5V4h-6.5zM14.8 13.4l-1.4 1.4 3.6 3.6-2.5 2.5H21v-6.5l-2.5 2.5-3.7-3.5z"/></svg></button>
+     <button class="sp__b" id="spPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></button>
+     <button class="sp__b sp__play" id="spPlay" aria-label="Tocar ou pausar"><span class="i-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="i-pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></span></button>
+     <button class="sp__b" id="spNext" aria-label="Próxima"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+     <button class="sp__b" id="spRep" aria-label="Repetir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg></button>
+    </div>
+    <p class="hint sp__hint" id="spHint">Prévia de áudio ainda não configurada para este lançamento.</p>
+   </div>
+   <div class="sp__queue"><h3>Fila</h3><p class="hint">Todos os lançamentos</p><ol id="spQueue"></ol></div>
+  </div>
+ </div></section>
 <section class="page" id="redes"><h2>Redes</h2><div class="social" id="social"></div></section>
 <section class="page" id="lancamentos"><h2>Futuros lançamentos</h2><div class="rel" id="rel"></div></section>
 <section class="page" id="contato"><h2>Contato</h2>
