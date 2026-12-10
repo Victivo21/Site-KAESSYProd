@@ -108,6 +108,13 @@ KAESSY.releases = [
     "cover": "Dualidade.png",
     "audioPreview": "Dualidade PREVIA DEF..mp3",
     "description": "Nossa dualidade sempre mostra nosso pior lado.",
+    "credits": [
+      ["Composição", "Kaessy"],
+      ["Produção", "Kaessy"],
+      ["Mixagem", "Kaessy"],
+      ["Masterização", "Kaessy"],
+      ["Arte da capa", "Mista"]
+    ],
     "links": [
       {
         "label": "Spotify",
@@ -135,6 +142,13 @@ KAESSY.releases = [
     "cover": "Opera.png",
     "audioPreview": "Opera PREVIA DEF..mp3",
     "description": "A vida e uma opera, e eu sou o maestro.",
+    "credits": [
+      ["Composição", "A definir"],
+      ["Produção", "A definir"],
+      ["Mixagem", "A definir"],
+      ["Masterização", "A definir"],
+      ["Arte da capa", "A definir"]
+    ],
     "links": [
       {
         "label": "Spotify",
@@ -162,6 +176,13 @@ KAESSY.releases = [
     "cover": "Vice city.png",
     "audioPreview": "Vice City PREVIA DEF..mp3",
     "description": "A vida e um jogo, e eu estou em busca das cinco estrelas.",
+    "credits": [
+      ["Composição", "A definir"],
+      ["Produção", "A definir"],
+      ["Mixagem", "A definir"],
+      ["Masterização", "A definir"],
+      ["Arte da capa", "A definir"]
+    ],
     "links": [
       {
         "label": "Spotify",
@@ -184,11 +205,18 @@ KAESSY.releases = [
     "demo": true,
     "title": "Sagaz",
     "type": "Single",
-    "artistId": "Lua The Rouge",
+    "artistId": "Lua The Rougue",
     "releaseDate": "2026-08-31",
     "cover": "Sagaz.webp",
     "audioPreview": "Sagaz PREVIA DEF.mp3",
     "description": "A vida so melhora quando você se torna sagaz.",
+    "credits": [
+      ["Composição", "A definir"],
+      ["Produção", "A definir"],
+      ["Mixagem", "A definir"],
+      ["Masterização", "A definir"],
+      ["Arte da capa", "A definir"]
+    ],
     "links": [
       {
         "label": "Spotify",
@@ -211,11 +239,18 @@ KAESSY.releases = [
     "demo": true,
     "title": "BATUKE!!",
     "type": "Single",
-    "artistId": "Lua The Rouge",
+    "artistId": "Lua The Rougue",
     "releaseDate": "2026-09-28",
     "cover": "Batuke.webp",
     "audioPreview": "Batuke Previa Def.mp3",
     "description": "Nada como melhorar o dia ouvindo algumas batidas.",
+    "credits": [
+      ["Composição", "A definir"],
+      ["Produção", "A definir"],
+      ["Mixagem", "A definir"],
+      ["Masterização", "A definir"],
+      ["Arte da capa", "A definir"]
+    ],
     "links": [
       {
         "label": "Spotify",
@@ -238,11 +273,18 @@ KAESSY.releases = [
     "demo": true,
     "title": "Liberté",
     "type": "Single",
-    "artistId": "Lua The Rouge",
+    "artistId": "Lua The Rougue",
     "releaseDate": "2026-11-28",
     "cover": "Liberte.webp",
     "audioPreview": "Liberte Previa Def.mp3",
     "description": "Se libertar e saber que eu posso ser o que eu quiser.",
+    "credits": [
+      ["Composição", "A definir"],
+      ["Produção", "A definir"],
+      ["Mixagem", "A definir"],
+      ["Masterização", "A definir"],
+      ["Arte da capa", "A definir"]
+    ],
     "links": [
       {
         "label": "Spotify",
@@ -265,11 +307,18 @@ KAESSY.releases = [
     "demo": true,
     "title": "If U Love Me ",
     "type": "Single",
-    "artistId": "Lua The Rouge",
+    "artistId": "Lua The Rougue",
     "releaseDate": "2026-12-05",
     "cover": "If U Love Me.webp",
     "audioPreview": "If U Love Me Previa Def.mp3",
     "description": "Se você me ama, porque me deixou?.",
+    "credits": [
+      ["Composição", "A definir"],
+      ["Produção", "A definir"],
+      ["Mixagem", "A definir"],
+      ["Masterização", "A definir"],
+      ["Arte da capa", "A definir"]
+    ],
     "links": [
       {
         "label": "Spotify",
@@ -320,10 +369,10 @@ KAESSY.upcoming = [
     }
   },
   {
-    "id": "if-u-love-me",
+    "id": "if-u-luv-me",
     "demo": true,
     "title": "Lançado",
-    "artistId": "Lua The Rouge",
+    "artistId": "Lua The Rougue",
     "status": "Lançado",
     "releaseDate": "2026-12-05",
     "cover": "If U Love Me.webp",
