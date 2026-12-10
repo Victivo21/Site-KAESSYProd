@@ -303,9 +303,9 @@ KAESSY.releases = [
     }
   },
   {
-    "id": "if-u-love-me",
+    "id": "if-u-luv-me",
     "demo": true,
-    "title": "If U Love Me ",
+    "title": "If U Luv Me ",
     "type": "Single",
     "artistId": "Lua The Rougue",
     "releaseDate": "2026-12-05",
