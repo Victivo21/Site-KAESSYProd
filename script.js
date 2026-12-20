@@ -254,7 +254,7 @@ KAESSY.releases = [
     "links": [
       {
         "label": "Spotify",
-        "url": null
+        "url": "https://open.spotify.com/track/4mzlXXAVmVihLYfbcCxNDH?si=HTsIprnfTqinm4oTSfDYXg&utm_source=whatsapp&sci=spotify%3Acard-config%3A4CT5bpl1gTnMQvyml8oiJk"
       },
       {
         "label": "Youtube",
