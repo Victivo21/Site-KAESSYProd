@@ -10,7 +10,7 @@ KAESSY.site = {
   "about": "Somos uma gravadora independente que transforma sentimentos em música, dando voz a emoções, experiências e histórias por meio de cada produção.",
   "email": "kaessyrprod@gmail.com",
   "formEndpoint": null,
-  "welcome": { "enabled": true, "duration": 3000 },   // tela temporária de Bem-Vindo (duration em ms)
+  "welcome": { "enabled": true, "duration": 3800 },   // tela temporária de Bem-Vindo (duration em ms)
   "nav": [
     {
       "label": "Home",
@@ -33,9 +33,9 @@ KAESSY.site = {
       "page": "lancamentos"
     },
     {
-      "label": "Contato",
-      "href": "#contato",
-      "page": "contato"
+      "label": "Mistério",
+      "href": "#misterio",
+      "page": "misterio"
     }
   ],
   "statusLabels": {
@@ -509,24 +509,7 @@ KAESSY.news = [];
   $("#mq").innerHTML = Array(8).fill(`${K.site.name} &nbsp;/&nbsp; ${K.site.marquee} &nbsp;/&nbsp;`).join("");
   $(".manifest").textContent = K.site.manifesto;
   $(".side").textContent = K.site.about;
-  $("#team").innerHTML = K.artists.map(a => {
-    const face = a.photo
-      ? `<img class="ph" src="media/team/${a.photo}" alt="${a.name}" loading="lazy" style="object-fit:cover">`
-      : `<div class="ph"></div>`;
-    const pic = a.bio
-      ? `<button class="flip" aria-pressed="false" aria-label="Ver descrição de ${a.name}"><span class="flip__in"><span class="flip__front">${face}</span><span class="flip__back"><span>${a.bio}</span></span></span></button>`
-      : `<div class="flip-static">${face}</div>`;
-    return `<div class="member">${pic}<h3>${a.name}</h3><p>${a.role}</p></div>`;
-  }).join("");
-  $("#team").addEventListener("click", e => {
-    const b = e.target.closest(".flip");
-    if (b) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
-  });
-  const L = [...K.releases].sort((a, b) => new Date(b.releaseDate) - new Date(a.releaseDate))[0];
-  if (L) $("#latest").innerHTML = `${K.cover(L, true, 2)}<div><span class="tag">Último lançamento</span>
-    <h2 style="margin:1rem 0">${L.title}</h2><p>${L.type} de ${K.artistName(L.artistId)}, ${K.fmtDate(L.releaseDate)}.</p>
-    <p style="margin:1rem 0">${L.description}</p><a class="btn" href="#${L.id}">Ouvir na discografia</a></div>`;
-  else $("#latest").remove();
+  $("#team").innerHTML = K.artists.map(a => `<details name="team" class="mb"><summary>${a.photo ? `<img src="media/team/${a.photo}" alt="" loading="lazy">` : ""}<span><strong>${a.name}</strong><small>${a.role}</small></span></summary><p>${a.bio || ""}</p></details>`).join("");
   $("#news").innerHTML = [...K.news].sort((a, b) => new Date(b.date) - new Date(a.date))
     .map(n => `<li><time datetime="${n.date}">${K.fmtDate(n.date, { day: "2-digit", month: "2-digit" })}</time><span>${n.text}</span></li>`).join("");
   if (!K.news.length) { $("#news").hidden = true; $("#news").previousElementSibling.hidden = true; }   // sem novidades: esconde título e lista
@@ -642,38 +625,49 @@ KAESSY.news = [];
   render(); tick(); setInterval(tick, 1000);
 })();
 
-/* ===== pages/contato.js ===== */
+/* ===== pages/misterio.js ===== */
+// A configuração de cada lançamento fica em misterio.js.
 (() => {
-  const K = window.KAESSY, f = K.$("#f");
-  if (!f) return;
-  K.$(".side p a").href = "mailto:" + K.site.email; K.$(".side p a").textContent = K.site.email;
-  f.addEventListener("submit", async e => {
-    e.preventDefault();
-    let ok = true;
-    [...f.elements].filter(x => x.name).forEach(x => {
-      let m = "";
-      if (!x.value.trim()) m = "Preencha este campo.";
-      else if (x.type === "email" && !/^\S+@\S+\.\S+$/.test(x.value)) m = "Informe um e-mail válido.";
-      x.setAttribute("aria-invalid", !!m); x.nextElementSibling.textContent = m; if (m) ok = false;
-    });
-    const o = K.$("#out"); o.className = "msg show";
-    if (!ok) { o.textContent = "Corrija os campos destacados e envie de novo."; return; }
-    if (!K.site.formEndpoint) {   // sem integração real: não finge envio
-      o.textContent = `O envio pelo site ainda não está configurado. Escreva para ${K.site.email}.`; return;
-    }
-    try {
-      const r = await fetch(K.site.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(f) });
-      if (!r.ok) throw new Error();
-      o.textContent = "Mensagem enviada. Responderemos em breve."; f.reset();
-    } catch { o.textContent = `Não foi possível enviar agora. Tente de novo ou escreva para ${K.site.email}.`; }
-  });
+  const K = window.KAESSY, M = K.misterio, box = K.$("#game");
+  K.noise = cv => {
+    const cx = cv.getContext("2d"), d = cx.createImageData(cv.width, cv.height);
+    const draw = () => { for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.random() * 255; d.data[i + 3] = 255; } cx.putImageData(d, 0, 0); };
+    draw(); return matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : setInterval(draw, 60);
+  };
+  let solved = false, timer, hold;
+  K.mysteryTheme = () => M && (solved && M.temaRevelado || M.tema);
+  if (!box || !M) return;
+  K.$("#mTitle").textContent = M.titulo; K.$("#mHint").textContent = M.pista;
+  const win = () => {
+    const r = M.revelacao; solved = true; clearInterval(timer);
+    if (location.hash === "#misterio" || M.temaNoSiteTodo) K.applyTheme(K.mysteryTheme());
+    box.innerHTML = `<div class="prize" role="status">${r.capa ? `<img src="media/covers/${r.capa}" alt="">` : ""}<h3>${r.titulo}</h3><p>${r.texto}</p>${r.audio ? `<audio controls src="media/audio/${r.audio}"></audio>` : ""}</div>`;
+  };
+  if (M.jogo === "senha") {
+    const clean = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim(), key = clean(M.senha);
+    box.innerHTML = `<form><label>Senha de ${key.length} letras<input autocomplete="off" maxlength="${key.length}"></label><button class="btn">Testar senha</button><p role="status"></p></form>`;
+    box.firstChild.onsubmit = e => {
+      e.preventDefault(); const v = clean(box.querySelector("input").value);
+      if (v === key) return win();
+      box.querySelector("p").textContent = `Ainda não. Letras no lugar certo: ${[...key].filter((c, i) => c === v[i]).length}.`;
+    };
+  } else {
+    box.innerHTML = `<div class="set"><canvas width="160" height="90" aria-hidden="true"></canvas><b aria-hidden="true">?</b></div><label>Gire o seletor até achar o sinal<input type="range" min="0" max="1000" value="0"></label><p role="status">Só chiado.</p>`;
+    const cv = box.querySelector("canvas"), out = box.querySelector("p"); timer = K.noise(cv);
+    box.querySelector("input").oninput = e => {
+      const d = Math.abs(e.target.value - M.frequencia);
+      cv.style.opacity = 1 - Math.max(0, 1 - d / 250) * .9;
+      out.textContent = d <= 10 ? "Sinal encontrado. Segure aí." : d < 80 ? "Quase." : d < 250 ? "Tem alguma coisa perto." : "Só chiado.";
+      clearTimeout(hold); if (d <= 10) hold = setTimeout(win, 1200);
+    };
+  }
 })();
 
 /* ===== router ===== */
 // Navegação por hash: #home, #discografia, #redes, #lancamentos, #contato, ou #id-do-lancamento (abre a discografia nele).
 (() => {
-  const K = window.KAESSY, pages = ["home", "discografia", "redes", "lancamentos", "contato"];
-  const titles = { home: "Home", discografia: "Discografia", redes: "Redes", lancamentos: "Futuros lançamentos", contato: "Contato" };
+  const K = window.KAESSY, pages = ["home", "discografia", "redes", "lancamentos", "misterio"];
+  const titles = { home: "Home", discografia: "Discografia", redes: "Redes", lancamentos: "Futuros lançamentos", misterio: "Mistério" };
   let current = null;
   function route() {
     const h = location.hash.slice(1), rel = K.releases.some(r => r.id === h);
@@ -683,7 +677,7 @@ KAESSY.news = [];
       const on = a.dataset.p === id; a.classList.toggle("on", on);
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     if (id === "discografia") K.pickRelease(rel ? h : (K.$(".item[aria-pressed=true]") || { dataset: {} }).dataset.id);
-    else K.applyTheme(null);
+    else K.applyTheme(id === "misterio" || (K.misterio || {}).temaNoSiteTodo ? K.mysteryTheme() : null);
     document.title = titles[id] + " | " + K.site.name;
     K.$(".menu").classList.remove("open"); K.$(".burger").setAttribute("aria-expanded", "false");
     if (id !== current) scrollTo(0, 0); current = id;
@@ -707,11 +701,31 @@ KAESSY.news = [];
   const close = () => {
     if (done) return; done = true; clearTimeout(t);
     el.classList.add("out"); root.classList.remove("welcome-on");
-    setTimeout(() => el.remove(), 600);
+    setTimeout(() => { el.remove(); clearInterval(tv); }, 600);
     K.$("#main").focus({ preventScroll: true });
   };
+  el.querySelector(".ent").innerHTML = [..."ENTERTAINMENT"].map((c, i) => `<b style="--i:${i}">${c}</b>`).join("");
+  const tv = K.noise(K.$("#tv"));
   t = setTimeout(close, dur);
   el.addEventListener("click", close);
   el.addEventListener("keydown", e => { if (["Enter", " ", "Escape"].includes(e.key)) { e.preventDefault(); close(); } });
   el.focus({ preventScroll: true });
 })();
+// Troque este arquivo a cada lançamento. O conteúdo abaixo é um exemplo.
+window.KAESSY = window.KAESSY || {};
+KAESSY.misterio = {
+  jogo: "sintonia",        // "sintonia" (achar o canal) ou "senha" (adivinhar a palavra)
+  titulo: "Mistério",
+  pista: "Alguma coisa está tentando entrar no ar.",
+  frequencia: 730,         // usado na sintonia: de 0 a 1000
+  senha: "SINAL",          // usado no jogo de senha
+  tema:         { bg: "#000000", fg: "#ffffff", accent: "#5c5c5c", tex: "#161616" },
+  temaRevelado: { bg: "#12001c", fg: "#f3e9ff", accent: "#6c25a5", tex: "#2a0a40" },
+  temaNoSiteTodo: false,   // true = o tema do mistério vale no site inteiro (menos na discografia)
+  revelacao: {
+    titulo: "Em breve",
+    texto: "Você achou o sinal. Volte logo.",
+    capa: null,            // arquivo em media/covers/
+    audio: null            // arquivo em media/audio/
+  }
+};

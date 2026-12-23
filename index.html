@@ -7,15 +7,15 @@
 <meta name="description" content="KAESSY Entertainment: gravadora independente. Discografia, redes, futuros lançamentos e contato.">
 <meta property="og:title" content="KAESSY Entertainment"><meta property="og:description" content="Gravadora independente."><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Big+Shoulders+Display:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <noscript><style>.welcome{display:none!important}</style></noscript>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Bem-vindo à KAESSY Entertainment" tabindex="0">
- <span class="tag">KAESSY Entertainment</span>
- <p class="welcome__t">Bem-Vindo<span>à gravadora</span></p>
- <div class="welcome__bar" aria-hidden="true"><i></i></div>
+ <canvas id="tv" width="160" height="90" aria-hidden="true"></canvas>
+ <div class="lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <p class="ent" aria-hidden="true">ENTERTAINMENT</p>
  <p class="hint">Toque ou pressione Enter para entrar</p>
 </div>
 <script>
@@ -28,14 +28,14 @@ setTimeout(off,5000)})();
 </script>
 <main id="main" tabindex="-1">
 <section class="page" id="home">
-<h1 class="brand-title">KAESSY <span>ENT.</span></h1>
-<div class="photo" style="padding:0"><img src="media/covers/If U Love Me.webp" alt="KAESSY" style="width:100%;height:100%;object-fit:cover"><span class="photo__cap">Escute nosso NOVO LANÇAMENTO.</span></div>
+<div class="home__main">
+<h1 class="brand-title"><i class="brand-logo" role="img" aria-label="KAESSY"></i><span>Entertainment</span></h1>
  <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
  <div class="cols"><p class="manifest">Texto do manifesto da gravadora entra aqui, em duas ou três linhas curtas e diretas.</p>
  <p class="side">Gravadora independente. Descrição da proposta e da identidade artística, a ser fornecida.</p></div>
- <h2>Equipe</h2><div class="team" id="team"></div>
- <div class="feature" id="latest"></div>
  <h2>Novidades</h2><ul class="news" id="news"></ul>
+</div>
+<aside class="crew"><h2>Equipe</h2><p class="hint">Toque na foto para ler sobre cada um.</p><div id="team"></div></aside>
 </section>
 <section class="page" id="discografia"><h2>Discografia</h2>
  <div class="disc"><div class="list" id="list"></div><article class="detail" id="detail" aria-live="polite"></article>
@@ -58,18 +58,9 @@ setTimeout(off,5000)})();
  </div></section>
 <section class="page" id="redes"><h2>Redes</h2><div class="social" id="social"></div></section>
 <section class="page" id="lancamentos"><h2>Futuros lançamentos</h2><div class="rel" id="rel"></div></section>
-<section class="page" id="contato"><h2>Contato</h2>
- <div class="cols" style="margin-top:0">
- <form class="form" id="f" novalidate style="grid-column:1/8">
-  <label>Nome<input name="nome" autocomplete="name" required><span class="err"></span></label>
-  <label>E-mail<input name="email" type="email" autocomplete="email" required><span class="err"></span></label>
-  <label>Assunto<input name="assunto" required><span class="err"></span></label>
-  <label>Mensagem<textarea name="msg" rows="5" required></textarea><span class="err"></span></label>
-  <button class="btn" type="submit">Enviar mensagem</button>
-  <div class="msg" id="out" role="status"></div></form>
- <div class="side" style="grid-column:9/13"><h3>E-mail oficial</h3><p><a href="mailto:contato@exemplo.com">kaessyrprod@gmail.com</a></p><p class="hint" style="margin-top:1rem">Demonstrativo. Redes sociais ficam na página Redes.</p></div></div>
-</section>
+<section class="page" id="misterio"><h2 id="mTitle">Mistério</h2><p id="mHint"></p><div id="game"></div></section>
 </main>
+<script src="misterio.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
