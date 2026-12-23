@@ -729,3 +729,16 @@ KAESSY.misterio = {
     audio: null            // arquivo em media/audio/
   }
 };
+import { Analytics } from '@vercel/analytics/react';
+
+function App() {
+  return (
+    <>
+      {/* Seu site */}
+
+      <Analytics />
+    </>
+  );
+}
+
+export default App;
