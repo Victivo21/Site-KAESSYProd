@@ -257,7 +257,6 @@ html.welcome-on, html.welcome-on body { overflow: hidden; }
 :focus-visible{outline-color:var(--fg)}
 h1,h2,h3{font-stretch:125%;line-height:1}
 h2{font-size:clamp(1.5rem,1rem + 3vw,3.5rem);letter-spacing:.16em}
-h2::after{content:"";display:block;width:5rem;height:.7rem;margin-top:.6rem;background:var(--fg);clip-path:polygon(0 60%,100% 0,100% 40%,0 100%)}
 .logo img{display:block;height:2.4rem}
 .btn{border:0;background:var(--fg);color:var(--bg);text-transform:uppercase;font-stretch:125%;clip-path:polygon(0 18%,100% 0,100% 82%,0 100%);padding-block:1rem}
 .btn:hover{background:var(--fg);color:var(--bg);filter:brightness(.8);box-shadow:none;transform:none}
@@ -283,7 +282,6 @@ h2::after{content:"";display:block;width:5rem;height:.7rem;margin-top:.6rem;back
 .mb p{padding:.2rem 0 1rem}
 @media(max-width:900px){#home.on{grid-template-columns:minmax(0,1fr)}.crew{position:static;max-height:none;border-left:0;padding-left:0}}
 #misterio.on{text-align:center}
-#misterio h2::after{margin-inline:auto}
 #game{max-width:34rem;margin:var(--gap) auto}
 #game form,.prize{display:grid;gap:1rem}
 #game input{width:100%;text-align:center;accent-color:var(--fg)}
@@ -340,3 +338,14 @@ input[type=range]{border:0;padding:0}
 @media(min-width:901px){#home.on{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
 @media(max-width:900px){.brand-title span{font-size:3.6vw}}
 @media(max-width:600px){#team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== prévias ===== */
+#pv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:1rem;margin-top:var(--gap)}
+#pv img{width:100%;aspect-ratio:1;object-fit:cover}
+#pv audio{width:100%}
+
+/* ===== volume ===== */
+.sp__vol{width:100%;max-width:18rem;margin-inline:auto}
+.sp__vol input::-webkit-slider-thumb{opacity:1}
+.sp__vol input::-moz-range-thumb{opacity:1}
+.sp__vol output{min-width:3em;text-align:right}
+.sp__vol [hidden]{display:none}

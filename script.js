@@ -1,3 +1,35 @@
+/* ===== SUAS LISTAS: edite aqui (precisam ficar no topo) ===== */
+window.KAESSY = window.KAESSY || {};
+
+// Prévias. Atenção: o que vai para o site pode ser baixado por qualquer pessoa. Envie só trechos.
+KAESSY.previas = [
+  // { titulo: "Nome da música", artista: "KAESSY", audio: "arquivo-trecho.mp3", capa: null, texto: "Em breve" },
+  { titulo: "Auge", artista: "Kaessy" , audio: "auge.mpeg", capa: null, texto: "Em Breve "},
+  { titulo: "Caos", artista: "Kaessy" , audio: "caos.mpeg", capa: null, texto: "Em Breve "},
+  { titulo: "Vacilação", artista: "Kaessy" , audio: "vacilação.mpeg", capa: null, texto: "Em Breve "},
+  { titulo: "Funk", artista: "Kaessy" , audio: "funk.mpeg", capa: null, texto: "Em Breve "},
+  { titulo: "Vestido Vermelho ", artista: "Kaessy" , audio: "vestido vermelho.mpeg", capa: null, texto: "Em Breve "},
+  { titulo: "Switch", artista: "Kaessy" , audio: "switch.mpeg", capa: null, texto: "Em Breve "},
+];
+
+// Jogo da página Mistério
+KAESSY.misterio = {
+  jogo: "sintonia",        // "sintonia" (achar o canal) ou "senha" (adivinhar a palavra)
+  titulo: "Mistério",
+  pista: "Alguma coisa está tentando entrar no ar.",
+  frequencia: 730,         // usado na sintonia: de 0 a 1000
+  senha: "SINAL",          // usado no jogo de senha
+  tema:         { bg: "#000000", fg: "#ffffff", accent: "#5c5c5c", tex: "#161616" },
+  temaRevelado: { bg: "#12001c", fg: "#f3e9ff", accent: "#6c25a5", tex: "#2a0a40" },
+  temaNoSiteTodo: false,   // true = o tema do mistério vale no site inteiro (menos na discografia)
+  revelacao: {
+    titulo: "Em breve",
+    texto: "Você achou o sinal. Volte logo.",
+    capa: null,            // arquivo em media/covers/
+    audio: null            // arquivo em media/audio/
+  }
+};
+
 /* ===== data/site.js ===== */
 // Configurações globais. Troque aqui o nome, e-mail, textos e o endpoint do formulário.
 window.KAESSY = window.KAESSY || {};
@@ -32,6 +64,7 @@ KAESSY.site = {
       "href": "#lancamentos",
       "page": "lancamentos"
     },
+    { "label": "Prévias", "href": "#previas", "page": "previas" },
     {
       "label": "Mistério",
       "href": "#misterio",
@@ -517,6 +550,7 @@ KAESSY.news = [];
 
 /* ===== pages/discografia.js ===== */
 (() => {
+  let vol = 1, muted = false;
   const K = window.KAESSY, $ = K.$, list = $("#list");
   if (!list) return;
   let audio = null, idx = 0, wantPlay = false, shuffle = false, repeat = false;
@@ -562,8 +596,8 @@ KAESSY.news = [];
     const seek = $("#spSeek"); seek.value = 0; seek.style.setProperty("--p", "0%"); $("#spCur").textContent = "0:00"; $("#spDur").textContent = "--:--";
     P.classList.toggle("noaudio", !r.audioPreview);
     if (r.audioPreview) {
-      audio = new Audio("media/audio/" + r.audioPreview); audio.preload = "none"; audio.loop = repeat;   // só toca por ação da pessoa
-      audio.onplay = () => setPlay(true); audio.onpause = () => setPlay(false);
+      audio = new Audio("media/audio/" + r.audioPreview); audio.preload = "none"; audio.loop = repeat; audio.volume = vol; audio.muted = muted;   // só toca por ação da pessoa
+      audio.onplay = () => { document.querySelectorAll("audio").forEach(a => a.pause()); setPlay(true); }; audio.onpause = () => setPlay(false);
       audio.onloadedmetadata = () => { $("#spDur").textContent = fmt(audio.duration); };
       audio.ontimeupdate = () => { const p = audio.currentTime / (audio.duration || 1) * 100; seek.value = p * 10; seek.style.setProperty("--p", p + "%"); $("#spCur").textContent = fmt(audio.currentTime); };
       audio.onended = () => { if (shuffle || idx < N - 1) go(nextIdx()); else setPlay(false); };
@@ -584,6 +618,21 @@ KAESSY.news = [];
   });
   list.addEventListener("click", e => { const b = e.target.closest(".item"); if (b) location.hash = b.dataset.id; });
   K.pickRelease = pick;
+  // volume do player (fica salvo no navegador)
+  const volEl = $("#spVol"), volN = $("#spVolN"), muteEl = $("#spMute");
+  const setVol = () => {
+    const p = muted ? 0 : Math.round(vol * 100);
+    volEl.value = p; volEl.style.setProperty("--p", p + "%"); volN.textContent = p + "%";
+    muteEl.classList.toggle("on", muted); muteEl.setAttribute("aria-pressed", muted);
+    if (audio) { audio.volume = vol; audio.muted = muted; }
+    try { localStorage.setItem("kaessy-vol", vol); } catch {}
+  };
+  try { const s = parseFloat(localStorage.getItem("kaessy-vol")); if (s >= 0 && s <= 1) vol = s; } catch {}
+  volEl.oninput = () => { vol = volEl.value / 100; muted = false; setVol(); };
+  muteEl.onclick = () => { muted = !muted; setVol(); };
+  const probe = new Audio(); probe.volume = .5; volEl.hidden = volN.hidden = probe.volume !== .5;  // alguns celulares não permitem
+  setVol();
+  K.stopPlayer = () => audio && audio.pause();
 })();
 
 /* ===== pages/redes.js ===== */
@@ -663,11 +712,21 @@ KAESSY.news = [];
   }
 })();
 
+/* ===== pages/previas.js ===== */
+// As músicas ficam no arquivo previas.js.
+(() => {
+  const K = window.KAESSY, box = K.$("#pv"), L = K.previas || [];
+  if (!box) return;
+  box.innerHTML = L.length ? L.map(p => `<article class="card">${p.capa ? `<img src="media/covers/${p.capa}" alt="">` : ""}<h3>${p.titulo}</h3><p>${[p.artista, p.texto].filter(Boolean).join(". ")}</p><audio controls controlsList="nodownload" preload="none" src="media/audio/${p.audio}" aria-label="Prévia de ${p.titulo}"></audio></article>`).join("") : `<p class="hint">Nenhuma prévia por enquanto.</p>`;
+  // só uma música toca por vez
+  document.addEventListener("play", e => { if (K.stopPlayer) K.stopPlayer(); document.querySelectorAll("audio").forEach(a => a !== e.target && a.pause()); }, true);
+})();
+
 /* ===== router ===== */
 // Navegação por hash: #home, #discografia, #redes, #lancamentos, #contato, ou #id-do-lancamento (abre a discografia nele).
 (() => {
-  const K = window.KAESSY, pages = ["home", "discografia", "redes", "lancamentos", "misterio"];
-  const titles = { home: "Home", discografia: "Discografia", redes: "Redes", lancamentos: "Futuros lançamentos", misterio: "Mistério" };
+  const K = window.KAESSY, pages = ["home", "discografia", "redes", "lancamentos", "previas", "misterio"];
+  const titles = { home: "Home", discografia: "Discografia", redes: "Redes", lancamentos: "Futuros lançamentos", misterio: "Mistério", previas: "Prévias" };
   let current = null;
   function route() {
     const h = location.hash.slice(1), rel = K.releases.some(r => r.id === h);
@@ -712,20 +771,3 @@ KAESSY.news = [];
   el.focus({ preventScroll: true });
 })();
 // Troque este arquivo a cada lançamento. O conteúdo abaixo é um exemplo.
-window.KAESSY = window.KAESSY || {};
-KAESSY.misterio = {
-  jogo: "sintonia",        // "sintonia" (achar o canal) ou "senha" (adivinhar a palavra)
-  titulo: "Mistério",
-  pista: "Alguma coisa está tentando entrar no ar.",
-  frequencia: 730,         // usado na sintonia: de 0 a 1000
-  senha: "SINAL",          // usado no jogo de senha
-  tema:         { bg: "#000000", fg: "#ffffff", accent: "#5c5c5c", tex: "#161616" },
-  temaRevelado: { bg: "#12001c", fg: "#f3e9ff", accent: "#6c25a5", tex: "#2a0a40" },
-  temaNoSiteTodo: false,   // true = o tema do mistério vale no site inteiro (menos na discografia)
-  revelacao: {
-    titulo: "Em breve",
-    texto: "Você achou o sinal. Volte logo.",
-    capa: null,            // arquivo em media/covers/
-    audio: null            // arquivo em media/audio/
-  }
-};
